@@ -77,10 +77,11 @@ const checks = [
 if (D.meta.auditMode) {
   const checked = D.categories.flatMap(c=>c.items).filter(x=>x.verified);
   checks.push(['已核实条目数与数据一致', checked.length===D.meta.verifiedCount, `${checked.length}`]);
-  checks.push(['本期结论可见', (store.lede.textContent||'').includes('梭子蟹'), '']);
+  checks.push(['本期结论可见', (store.lede.textContent||'').includes('足金'), '']);
   checks.push(['未核实卡片隐藏旧价', count(list,/暂不展示旧报价/g)===total-checked.length, '']);
-  const egg=D.watch.find(x=>x.name==='蛋类');
-  checks.push(['CPI分项走月环比口径', egg && egg.mom===-5.2 && egg.yoy===10.1, egg?`${egg.mom}/${egg.yoy}`:'missing']);
+  const spot=D.categories.flatMap(c=>c.items).find(x=>x.id==='gold-spot');
+  const jewel=D.categories.flatMap(c=>c.items).find(x=>x.id==='gold-jewelry');
+  checks.push(['金价已更新到11/20', spot && spot.price===761.81 && jewel && jewel.price===1080, spot?`${spot.price}/${jewel.price}`:'missing']);
   const click=store.list.listeners.click[0];
   click({target:{closest(){return {getAttribute(){return 'down'}}}}});
   checks.push(['待核验弹层不显示历史报价', store['m-price'].innerHTML.includes('待核验')&&!store['m-price'].innerHTML.includes('899'), '']);

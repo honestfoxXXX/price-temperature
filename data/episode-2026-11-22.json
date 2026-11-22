@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-22",
+  "title": "金饰跌破1100，但先问一句怎么算",
+  "voice": "S_Dvf6T9yi2",
+  "voiceTargetSeconds": 24,
+  "sourceUrl": "https://m.cls.cn/detail/2539782",
+  "sourceName": "财联社 2026-11-20 品牌金饰报价",
+  "sourcePublished": "2026-11-20",
+  "period": "金饰 2026-11-20 · 原料金 2026-11-20",
+  "sourcePeriodNote": "品牌金饰为足金零售报价；原料金为上金所行情，不含工费。",
+  "monthlyCorrectionUrl": "https://www.sge.com.cn/sjxx/Au99_99",
+  "boardFooter": ["来源：财联社 · 上海黄金交易所"],
+  "boards": [
+    {"title": "一克金，两个价", "note": "品牌店比原料贵三百多", "caption": "",
+     "rows": [
+       {"name": "原料金", "value": "762元", "icon": "🏦", "basis": "上金所 Au99.99", "direction": "mid"},
+       {"name": "品牌金饰", "value": "1088元", "icon": "💍", "basis": "周大福足金零售", "direction": "mid"}
+     ]}
+  ],
+  "clips": [
+    {"text": "金饰跌破一千一，年内最多跌了六百四十二块一克。", "caption": "金饰跌破 1100 元/克", "scene": "hook",
+     "icon": "💍", "big": ["金饰跌破1100", "年内最多跌642"], "colors": ["#2b211b", "#138b4a"],
+     "note": "年内高点 1708"},
+    {"text": "但原料金更便宜，一克七百六十二。", "caption": "原料金 762 元/克", "scene": "board", "board": 0, "active": [0]},
+    {"text": "品牌店一克一千零八十八，中间差了三百二十六块。", "caption": "品牌店 1088 元/克，差 326 元", "scene": "board", "board": 0, "active": [0, 1]},
+    {"text": "一只三十克的手镯，这个差价将近一万。", "caption": "30克手镯，差价近一万", "scene": "hook",
+     "icon": "🧾", "big": ["30克手镯", "差价近一万"], "colors": ["#2b211b", "#cf3b31"],
+     "note": "差价 = 工费 + 品牌溢价"},
+    {"text": "所以买之前问一句：按克算，还是一口价。", "caption": "先问：按克算，还是一口价", "scene": "hook",
+     "icon": "❓", "big": ["买之前问一句", "按克还是一口价"], "colors": ["#2b211b", "#ff5a1f"],
+     "note": "一口价不标克重，算不清单克成本"},
+    {"text": "关注我，每周日更新。", "caption": "什么该买，什么该等", "scene": "end"}
+  ]
+}

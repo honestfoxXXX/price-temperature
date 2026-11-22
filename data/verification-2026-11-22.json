@@ -1,0 +1,37 @@
+{
+  "verifiedAt": "2026-11-22",
+  "sources": [
+    "https://www.moa.gov.cn/ztzl/nybrl/rlxx/202611/t20261116_6489476.htm",
+    "https://m.cls.cn/detail/2539782",
+    "https://www.sge.com.cn/sjxx/Au99_99"
+  ],
+  "weeklyPeriod": "2026-11-09—2026-11-15",
+  "weeklyPublishedAt": "2026-11-16",
+  "index200": {
+    "value": 111.09,
+    "wow": -0.06,
+    "yoy": -17.21
+  },
+  "gold": {
+    "spot": 761.81,
+    "brandJewelry": [
+      1080,
+      1088,
+      1089,
+      1090
+    ],
+    "gapPerGram": 326,
+    "yearHigh": 1708
+  },
+  "verifiedPriceItems": [
+    "pork",
+    "beef",
+    "lamb",
+    "chicken",
+    "egg",
+    "veg",
+    "fruit",
+    "fish"
+  ],
+  "pendingLegacyItems": 62
+}

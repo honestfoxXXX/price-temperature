@@ -93,7 +93,7 @@ def board_image(b,local):
     a.text((SAFE,330+int((1-ease(p))*26)),b['title'],font=font(68),fill=INK+(int(255*p),))
     a.rounded_rectangle((SAFE,430,SAFE+int(120*ease(p)),436),radius=3,fill=ORANGE+(int(255*p),))
     rows=b['rows']
-    vals=[abs(float(str(r['value']).replace('+','').replace('−','-').replace('%',''))) for r in rows]
+    vals=[abs(float(str(r['value']).replace('+','').replace('−','-').replace('%','').replace('元',''))) for r in rows]
     mx=max(vals) or 1
     neg=[str(r['value']).startswith(('−','-')) for r in rows]
     mixed=any(neg) and not all(neg)
@@ -106,11 +106,13 @@ def board_image(b,local):
         a.text((SAFE,y+4),row['icon'],font=font(50,emoji=True),embedded_color=True)
         a.text((SAFE+68,y),row['name'],font=fit(row['name'],46,560),fill=INK+(alpha,))
         bp=min(1.0,max(0.0,(local-t0-0.06)/0.95))
-        sign='−' if neg[i] else '+'
+        is_price='元' in str(row['value'])
+        sign='' if is_price else ('−' if neg[i] else '+')
+        suffix='元' if is_price else '%'
         num=vals[i]*ease(bp)
-        color=GREEN if neg[i] else RED
+        color=GREEN if neg[i] else (RED if not is_price else (90,74,64))
         fmt='%.0f' if abs(vals[i]-round(vals[i]))<1e-9 else '%.1f'
-        a.text((RIGHT,y-6),('%s'+fmt+'%%')%(sign,num),font=font(64),fill=color+(alpha,),anchor='ra')
+        a.text((RIGHT,y-6),('%s'+fmt+suffix)%(sign,num),font=font(64),fill=color+(alpha,),anchor='ra')
         ty=y+118
         a.rounded_rectangle((SAFE,ty,RIGHT,ty+26),radius=13,fill=(240,226,214,alpha))
         if mixed:
@@ -125,7 +127,7 @@ def board_image(b,local):
                 x0=cx-length if neg[i] else cx
             else:
                 x0=SAFE
-            g=_grad(length) if not neg[i] else Image.new('RGBA',(length,26),GREEN+(255,))
+            g=_grad(length) if (not neg[i] and '元' not in str(row['value'])) else Image.new('RGBA',(length,26),(GREEN if neg[i] else (198,166,142))+(255,))
             mask=Image.new('L',(length,26),0)
             ImageDraw.Draw(mask).rounded_rectangle((0,0,length-1,25),radius=13,fill=255)
             if alpha<255:mask=mask.point(lambda v:int(v*alpha/255))
@@ -252,44 +254,46 @@ def assets():
     for h,tag in [(1440,'3x4'),(1920,'9x16')]:
         img=base().crop((0,0,W,h));d=ImageDraw.Draw(img)
         y=390 if h==1440 else 600
-        textblock(img,'梭子蟹',y,95)
-        textblock(img,'三十多一斤',y+150,92,color=GREEN)
-        textblock(img,'国庆时还要 60—70',y+330,48,color=MUTED)
-        textblock(img,'龙虾 150 → 60 元/斤',y+420,52,color=GREEN)
-        textblock(img,'但带鱼、黄花鱼在涨',y+510,48,color=RED)
-        textblock(img,'开海后量增价降',h-130,28,False,MUTED)
+        textblock(img,'金饰跌破',y,92)
+        textblock(img,'1100',y+150,110,color=GREEN)
+        textblock(img,'年内最多跌 642 元/克',y+330,46,color=MUTED)
+        textblock(img,'原料金 762 元',y+420,52,color=INK)
+        textblock(img,'品牌店 1088 元',y+508,52,color=RED)
+        textblock(img,'一克差 326',h-130,30,False,MUTED)
         img.convert('RGB').save(OUT/('封面-视频号-'+tag+'.png'))
     cover=Image.new('RGB',(1350,575),'#fff4ea');d=ImageDraw.Draw(cover)
     ico=Image.open(R/'assets/logo-icon-128.png').convert('RGBA').resize((68,68));cover.paste(ico,(100,55),ico)
     d.text((190,65),'今天贵不贵',font=font(34,True),fill=INK)
-    d.text((100,200),t,font=fit(t,68,1150),fill=INK)
-    d.text((100,330),'波士顿龙虾 150 → 60 元/斤',font=font(38,True),fill=GREEN)
-    d.text((100,410),'但大带鱼 +1.1%、大黄花 +0.2%',font=font(34,True),fill=RED)
-    d.text((100,500),'来源：人民日报 · 农业农村部周报',font=font(24),fill=MUTED)
+    d.text((100,200),t,font=fit(t,70,1150),fill=INK)
+    d.text((100,330),'原料金 762 元　品牌金饰 1088 元',font=font(38,True),fill=INK)
+    d.text((100,410),'一克差 326，30克手镯差近一万',font=font(34,True),fill=RED)
+    d.text((100,500),'来源：上海黄金交易所 · 财联社',font=font(24),fill=MUTED)
     cover.save(OUT/'封面-公众号.png')
 
     article = (
-        '# 梭子蟹三十多一斤，海鲜真的便宜了｜今天贵不贵\n\n'
-        '国庆时梭子蟹要六七十，现在三十多。开海之后，大众海鲜确实便宜了。\n\n'
+        '# 金饰跌破1100，但先问一句怎么算｜今天贵不贵\n\n'
+        '主流品牌足金零售已经跌到 **1080—1090 元/克**，年内最多跌掉 642 元。\n\n'
         '【在公众号编辑器中插入本期视频号视频】\n\n'
-        '## 开海之后，降了多少\n\n'
-        '- **波士顿龙虾**：开渔前 8两—1斤3两规格 150 元/斤，开渔后约 **60 元/斤**\n'
-        '- **梭子蟹**：半斤左右规格，开渔后降幅约 **30%**\n'
-        '- **大闸蟹**：国庆每只 20 元上下，现在十几元\n\n'
-        '## 但不是全都便宜\n\n'
-        '按农业农村部第45周批发周均价：\n\n'
-        '- 大带鱼 **+1.1%**、大黄花鱼 **+0.2%**，反而在涨\n'
-        '- 草鱼 **−0.9%**、鲫鱼 **−1.0%**，淡水鱼在跌\n\n'
-        '贝类稳中缓降；海胆、海肠这类小品种产量小，价格不跌反涨。'
-        '所以准确的说法是**大众海鲜更平价、吃海鲜更日常**，不是“所有海鲜进入低价时代”。\n\n'
-        '## 什么时候最便宜\n\n'
-        '9 月刚开海是一年中最低，春节假期是一年中最高。冻货受季节影响小，价格本来就稳。\n\n'
-        '## 顺带一句\n\n'
-        '11月12日24时起油价下调，92号汽油每升 **−0.51 元**，加满一箱省约 26 元。\n\n'
+        '## 一克金，两个价\n\n'
+        '- **原料金 762 元/克**（上海黄金交易所）\n'
+        '- **品牌金饰 1088 元/克**（周大福足金零售）\n\n'
+        '中间差 **326 元/克**。这只金子本身值 762，多出来的部分是工费和品牌溢价。\n\n'
+        '一只 30 克的手镯，这个差价接近 **一万元**。\n\n'
+        '## 现在各家的价\n\n'
+        '- 老庙 1080 元/克（较年内高点跌 642 元）\n'
+        '- 周大福 1088 元/克（跌 618 元）\n'
+        '- 周生生 1089 元/克（跌 619 元）\n'
+        '- 老凤祥 1090 元/克（跌 623 元）\n\n'
+        '价格已经连跌九个交易日，主流品牌较年内高点回撤都超过三成。\n\n'
+        '## 买之前问一句\n\n'
+        '**“按克算，还是一口价？”**\n\n'
+        '按克计价，你能算出每克多少钱；一口价商品不标克重，折算下来常常比按克贵不少。'
+        '同样预算下，先问清这一句，再决定买哪件。\n\n'
         '【在这里上传本期「长图.jpg」】\n\n'
         '完整数据：\nhttps://honestfoxXXX.github.io/price-temperature/\n\n'
-        '**口径说明**：梭子蟹、龙虾、大闸蟹的价格来自人民日报 11月11日《大众海鲜更平价》报道，'
-        '是市场零售价；周环比来自农业农村部第45周（11/2—11/8）全国批发市场周均价，两者口径不同，不能混算。\n\n'
+        '**口径说明**：品牌金饰为足金零售报价，含工费与品牌溢价；原料金为上海黄金交易所 Au99.99 行情，'
+        '不含任何加工费用。两者不能直接相减当作“商家赚多少”。\n\n'
+        '**不做预测**：金价还会不会跌，我不知道。文中只讲已经发生的价格变化。\n\n'
         '每周日更新。什么该买，什么该等。\n'
     )
     (OUT/'公众号文章.md').write_text(article,encoding='utf-8')
@@ -298,18 +302,18 @@ def assets():
         '# 本期发布说明 · '+t+'\n\n'
         '1. 先发布视频号，再在公众号编辑器插入对应视频。\n'
         '2. 视频号封面用3x4版，公众号封面用横版。\n'
-        '3. 公众号正文：导语 → 视频 → 开海降价 → 不是全都便宜 → 季节规律 → 油价 → 长图 → 地址 → 口径。\n'
+        '3. 公众号正文：导语 → 视频 → 两个价 → 各家报价 → 买之前问一句 → 长图 → 地址 → 口径。\n'
         '4. 网站“阅读原文”填 https://honestfoxXXX.github.io/price-temperature/ 。\n'
         '5. 按发布平台实际选项声明AI复刻配音/AI配乐；不承诺标注对推荐量的影响。\n'
-        '6. 零售价（人民日报）与批发周均价（农业部）口径不同，文中分开标注。\n'
+        '6. 品牌金饰含工费，原料金不含，两者不能直接相减。\n'
         '7. 未操作视频号/公众号账号，尚未替用户发布。\n\n'
-        '## 视频号短标题\n梭子蟹三十多一斤\n\n'
+        '## 视频号短标题\n金饰跌破1100\n\n'
         '## 视频号描述\n'
-        '开海之后大众海鲜便宜了：梭子蟹 30—60 元一斤，国庆还要六七十；波士顿龙虾从 150 跌到 60。\n'
-        '但不是全都便宜——大带鱼 +1.1%、大黄花鱼 +0.2% 反而在涨。\n'
-        '9月开海最便宜，春节最贵，现在正是好时候。\n'
-        '顺带：92号汽油降了 0.51 元/升。\n'
-        '#海鲜 #梭子蟹 #菜篮子 #生活成本\n'
+        '主流品牌足金跌破1100元/克，年内最多跌642元。\n'
+        '但原料金已经到762，品牌店1088——一克差326，30克手镯差近一万。\n'
+        '买之前问一句：按克算，还是一口价。\n'
+        '数据：上海黄金交易所、财联社品牌报价。\n'
+        '#金价 #黄金 #买什么划算 #生活成本\n'
     )
     (OUT/'发布说明.md').write_text(notes,encoding='utf-8')
     print('Covers and simple article ready')
