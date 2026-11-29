@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29",
+  "title": "油回到7块多，菜开始往回涨",
+  "voice": "S_Dvf6T9yi2",
+  "voiceTargetSeconds": 24,
+  "sourceUrl": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082_ext.html",
+  "sourceName": "国家发改委 2026-11-26 成品油调价",
+  "sourcePublished": "2026-11-26",
+  "period": "油价 2026-11-26 · 菜价 2026-11-16—11-22",
+  "sourcePeriodNote": "油价为发改委调价通知；菜价为农业农村部第47周批发周均价。",
+  "monthlyCorrectionUrl": "https://www.moa.gov.cn/ztzl/nybrl/rlxx/202611/t20261124_6489709.htm",
+  "boardFooter": ["来源：国家发改委 · 农业农村部"],
+  "boards": [
+    {"title": "菜价：谁在涨", "note": "二十八种菜里，十七种还在跌", "caption": "",
+     "rows": [
+       {"name": "黄瓜", "value": "+13.7%", "icon": "🥒", "basis": "批发周环比", "direction": "up"},
+       {"name": "西葫芦", "value": "+11.6%", "icon": "🥬", "basis": "批发周环比", "direction": "up"},
+       {"name": "豆角", "value": "+6.8%", "icon": "🫛", "basis": "批发周环比", "direction": "up"},
+       {"name": "生菜", "value": "+6.3%", "icon": "🥗", "basis": "批发周环比", "direction": "up"}
+     ]}
+  ],
+  "clips": [
+    {"text": "油回到七块多了，菜价开始往回涨。", "caption": "油回到7块多，菜开始涨", "scene": "hook",
+     "icon": "⛽", "big": ["92号回到7块", "菜开始涨了"], "colors": ["#2b211b", "#138b4a"],
+     "note": "柴油和部分地区92号重返7元时代"},
+    {"text": "油价连降两次，两周降了八毛六，加满一箱省四十三。", "caption": "两周降0.86元，加满省43元", "scene": "hook",
+     "icon": "🧾", "big": ["两周降0.86元", "加满省43"], "colors": ["#2b211b", "#138b4a"],
+     "note": "92号汽油每升累计下调"},
+    {"text": "菜这边，黄瓜两周涨了两成二，西葫芦涨了一成一。", "caption": "黄瓜两周 +22%｜西葫芦 +11.6%", "scene": "board", "board": 0, "active": [0, 1]},
+    {"text": "豆角、生菜、菜花也都涨了六个点左右。", "caption": "豆角 +6.8%｜生菜 +6.3%", "scene": "board", "board": 0, "active": [2, 3]},
+    {"text": "不过二十八种菜里，十七种还在跌，涨的是这几种。", "caption": "17种在跌，只有10种在涨", "scene": "hook",
+     "icon": "📉", "big": ["17种在跌", "10种在涨"], "colors": ["#2b211b", "#138b4a"],
+     "note": "均价只涨1.2%，是这几样带上去的"},
+    {"text": "所以油可以晚点加，菜得趁早买。", "caption": "油可以晚点，菜要趁早", "scene": "hook",
+     "icon": "✅", "big": ["油可以晚点加", "菜得趁早买"], "colors": ["#2b211b", "#ff5a1f"],
+     "note": "菜价已连涨两周"},
+    {"text": "关注我，每周日更新。", "caption": "什么该买，什么该等", "scene": "end"}
+  ]
+}

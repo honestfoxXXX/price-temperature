@@ -1,0 +1,40 @@
+{
+  "verifiedAt": "2026-11-29",
+  "sources": [
+    "https://www.moa.gov.cn/ztzl/nybrl/rlxx/202611/t20261124_6489709.htm",
+    "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082_ext.html",
+    "https://www.sge.com.cn/sjxx/Au99_99"
+  ],
+  "weeklyPeriod": "2026-11-16—2026-11-22",
+  "weeklyPublishedAt": "2026-11-23",
+  "index200": {
+    "value": 111.79,
+    "wow": 0.7,
+    "yoy": -16.42
+  },
+  "oil": {
+    "gasolinePerTon": -440,
+    "dieselPerTon": -425,
+    "gas92PerLiter": -0.35,
+    "twoWeekPerLiter": -0.86,
+    "fullTankSaving": 43
+  },
+  "gold": {
+    "spot": 775.47,
+    "prev": 761.81,
+    "asOf": "2026-11-27"
+  },
+  "verifiedPriceItems": [
+    "pork",
+    "beef",
+    "lamb",
+    "chicken",
+    "egg",
+    "veg",
+    "fruit",
+    "fish",
+    "gas92",
+    "diesel"
+  ],
+  "pendingLegacyItems": 60
+}

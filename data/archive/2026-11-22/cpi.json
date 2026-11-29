@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "period": "2026 年 10 月",
+    "source": "国家统计局 2026-11-09",
+    "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202611/t20261109_1965795.html",
+    "headline": {
+      "yoy": 0.7,
+      "mom": 0.0
+    },
+    "note": "10月CPI同比+0.7%、环比持平；仅列本表选取分项，非穷尽。",
+    "verifiedAt": "2026-11-15"
+  },
+  "rows": [
+    {
+      "name": "鲜菜",
+      "yoy": -16.9,
+      "mom": -5.8,
+      "covered": true,
+      "why": "周报覆盖"
+    },
+    {
+      "name": "蛋类",
+      "yoy": 10.1,
+      "mom": -5.2,
+      "covered": true,
+      "why": "周报覆盖"
+    },
+    {
+      "name": "水产品",
+      "yoy": 0.4,
+      "mom": -1.3,
+      "covered": true,
+      "why": "周报覆盖"
+    },
+    {
+      "name": "猪肉",
+      "yoy": -8.6,
+      "mom": null,
+      "covered": true,
+      "why": "周报覆盖"
+    },
+    {
+      "name": "交通通信",
+      "yoy": 5.5,
+      "mom": null,
+      "covered": true,
+      "why": "油价传导"
+    },
+    {
+      "name": "医疗保健",
+      "yoy": 2.4,
+      "mom": null,
+      "covered": true,
+      "why": "监控中"
+    },
+    {
+      "name": "其他用品及服务",
+      "yoy": 1.8,
+      "mom": null,
+      "covered": true,
+      "why": "监控中"
+    },
+    {
+      "name": "居住",
+      "yoy": -0.3,
+      "mom": null,
+      "covered": true,
+      "why": "监控中"
+    }
+  ]
+}
