@@ -260,7 +260,7 @@ def assets():
         textblock(img,'92号两周降 0.86 元',y+330,46,color=MUTED)
         textblock(img,'加满一箱省 43 元',y+410,50)
         textblock(img,'黄瓜两周 +22%',y+500,50,color=RED)
-        textblock(img,'油晚点加，菜趁早买',h-130,30,False,MUTED)
+        textblock(img,'菜囤不住，贵了换一样',h-130,30,False,MUTED)
         img.convert('RGB').save(OUT/('封面-视频号-'+tag+'.png'))
     cover=Image.new('RGB',(1350,575),'#fff4ea');d=ImageDraw.Draw(cover)
     ico=Image.open(R/'assets/logo-icon-128.png').convert('RGBA').resize((68,68));cover.paste(ico,(100,55),ico)
@@ -309,7 +309,7 @@ def assets():
         '## 视频号描述\n'
         '油价两连降：92号两周累计降0.86元/升，加满一箱省43元，多数地区回到7.7—7.8元。\n'
         '菜价连涨两周，黄瓜两周涨22%，但28种菜里还有17种在跌。\n'
-        '一句话：油可以晚点加，菜得趁早买。\n'
+        '一句话：菜囤不住，贵了换一样买。\n'
         '数据：国家发改委、农业农村部。\n'
         '#油价 #菜价 #生活成本\n'
     )
