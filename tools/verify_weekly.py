@@ -16,11 +16,12 @@ assert e['title'] in (out/'公众号文章.md').read_text(encoding='utf-8')
 assert e['title'] in (out/'发布说明.md').read_text(encoding='utf-8')
 assert e['title'] in (out/'发布说明.md').read_text(encoding='utf-8')
 food=[i for cat in d['categories'] for i in cat['items'] if i.get('verified')]
-assert len(food)==13, len(food)
-assert next(i for i in food if i['id']=='egg')['mom']==-1.0
-assert next(i for i in food if i['id']=='gold-jewelry')['price']==1080
-assert next(i for i in food if i['id']=='gold-spot')['price']==775.47
-assert next(i for i in watch['items'] if i['name']=='黄瓜')['mom']==13.7
+assert len(food)==11, len(food)
+assert next(i for i in food if i['id']=='egg')['mom']==-1.8
+allitems=[i for c in d['categories'] for i in c['items']]
+assert not next(i for i in allitems if i['id']=='gold-jewelry').get('verified'), '金饰报价过期应保持待核验'
+assert next(i for i in food if i['id']=='gold-spot')['price']==798.57
+assert next(i for i in watch['items'] if i['name']=='油菜')['mom']==9.0
 assert next(i for i in c['rows'] if i['name']=='鲜菜')['yoy']==-16.9
 t=json.loads((v/'timing.json').read_text(encoding='utf-8'))
 assert t['duration']<=35 and t['safeMarginPixels']>=100 and t['voice']==e['voice']

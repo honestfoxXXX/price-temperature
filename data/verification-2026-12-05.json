@@ -1,0 +1,98 @@
+{
+  "verifiedAt": "2026-12-05",
+  "sources": [
+    "http://zdscxx.moa.gov.cn:8080/nyb/pc/messageView.jsp?id=84295",
+    "https://www.sge.com.cn/sjxx/Au99_99",
+    "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082_ext.html",
+    "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202611/t20261109_1965795.html"
+  ],
+  "weeklyPeriod": "2026-11-23—2026-11-29",
+  "weeklyPublishedAt": "2026-11-30",
+  "index200": {
+    "value": 113.0,
+    "wow": 1.21,
+    "yoy": -16.3
+  },
+  "food": {
+    "pork": {
+      "name": "猪肉",
+      "price": 15.06,
+      "mom": 2.0,
+      "yoy": -15.5
+    },
+    "beef": {
+      "name": "牛肉",
+      "price": 74.51,
+      "mom": 0.5,
+      "yoy": 12.4
+    },
+    "lamb": {
+      "name": "羊肉",
+      "price": 68.0,
+      "mom": 0.1,
+      "yoy": 8.3
+    },
+    "chicken": {
+      "name": "白条鸡",
+      "price": 17.09,
+      "mom": -0.1,
+      "yoy": -2.2
+    },
+    "egg": {
+      "name": "鸡蛋",
+      "price": 9.26,
+      "mom": -1.8,
+      "yoy": 27.4
+    },
+    "veg": {
+      "name": "28种蔬菜均价",
+      "price": 4.2,
+      "mom": 2.2,
+      "yoy": -27.1
+    },
+    "fruit": {
+      "name": "6种水果均价",
+      "price": 6.72,
+      "mom": 0.7,
+      "yoy": -7.8
+    },
+    "fish": {
+      "name": "草鱼",
+      "price": 16.74,
+      "mom": -0.5,
+      "yoy": null
+    }
+  },
+  "gold": {
+    "early": 798.57,
+    "midday": 781.49,
+    "prevEarly": 775.47,
+    "weeklyPct": 3.0,
+    "asOf": "2026-12-04"
+  },
+  "oil": {
+    "unchangedThisWeek": true,
+    "lastAdjustment": "2026-11-26",
+    "gas92PerLiter": -0.35,
+    "dieselPerLiter": -0.36
+  },
+  "cpi": {
+    "period": "2026-10",
+    "nextRelease": "2026-12-09"
+  },
+  "verifiedPriceItems": [
+    "pork",
+    "beef",
+    "lamb",
+    "chicken",
+    "egg",
+    "veg",
+    "fruit",
+    "fish",
+    "gas92",
+    "diesel",
+    "gold-spot"
+  ],
+  "pendingLegacyItems": 62,
+  "excludedRetailGold": "品牌金饰与铂金零售报价来源冲突，本期不展示旧价。"
+}

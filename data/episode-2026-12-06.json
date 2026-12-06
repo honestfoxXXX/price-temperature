@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-06",
+  "title": "国际粮价涨三成七，国内米面油还在跌",
+  "voice": "S_Dvf6T9yi2",
+  "voiceTargetSeconds": 24,
+  "sourceUrl": "https://zynw.com/news/48/46454",
+  "sourceName": "农业农村部 2026年第48周市场动态",
+  "sourcePublished": "2026-12-01",
+  "period": "国际 2026年第48周 · 国内 2026年10月CPI",
+  "sourcePeriodNote": "国际为曼谷离岸周均价同比；国内为CPI粮食、食用油分项同比。",
+  "monthlyCorrectionUrl": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202611/t20261109_1965795.html",
+  "boardFooter": ["来源：农业农村部 · 国家统计局"],
+  "boards": [
+    {"title": "国际粮价：一年涨了多少", "note": "国际在涨，国内没跟", "caption": "",
+     "rows": [
+       {"name": "泰国米 5%破碎", "value": "+37.2%", "icon": "🌾", "basis": "曼谷离岸价同比", "direction": "up"},
+       {"name": "泰国米 100%B级", "value": "+33.5%", "icon": "🍚", "basis": "曼谷离岸价同比", "direction": "up"},
+       {"name": "国际豆油", "value": "+19.2%", "icon": "🫗", "basis": "芝加哥期货同比", "direction": "up"},
+       {"name": "国际小麦", "value": "+11.9%", "icon": "🌾", "basis": "芝加哥期货同比", "direction": "up"}
+     ]},
+    {"title": "国内米面油：反而在跌", "note": "前十个月累计也在跌", "caption": "",
+     "rows": [
+       {"name": "食用油", "value": "−1.1%", "icon": "🫗", "basis": "CPI同比", "direction": "down"},
+       {"name": "粮食", "value": "−0.5%", "icon": "🍚", "basis": "CPI同比", "direction": "down"}
+     ]}
+  ],
+  "clips": [
+    {"text": "国际粮价涨得很凶，国内米面油却在跌。", "caption": "国际在涨，国内在跌", "scene": "hook",
+     "icon": "🌾", "big": ["国际粮价涨得凶", "国内却在跌"], "colors": ["#2b211b", "#138b4a"],
+     "note": "两边走的不是一个方向"},
+    {"text": "泰国大米一年涨了三成七，国际豆油涨一成九，小麦涨一成二。", "caption": "泰国米 +37.2%｜豆油 +19.2%", "scene": "board", "board": 0, "active": [0, 1]},
+    {"text": "国内这边，粮食同比跌零点五，食用油跌一点一。", "caption": "国内粮食 −0.5%｜食用油 −1.1%", "scene": "board", "board": 1, "active": [0, 1]},
+    {"text": "今年前十个月，国内粮食价格累计还跌了零点四。", "caption": "前十个月累计 −0.4%", "scene": "hook",
+     "icon": "📉", "big": ["前十个月", "累计还在跌"], "colors": ["#2b211b", "#138b4a"],
+     "note": "不是这一个月的事"},
+    {"text": "所以米面油按平时买就行，不用囤。", "caption": "米面油按平时买，不用囤", "scene": "hook",
+     "icon": "🛒", "big": ["按平时买", "不用囤"], "colors": ["#2b211b", "#ff5a1f"],
+     "note": "国内价格没跟着国际盘走"},
+    {"text": "关注我，每周日更新。", "caption": "什么该买，什么该等", "scene": "end"}
+  ]
+}

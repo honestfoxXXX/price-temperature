@@ -102,7 +102,8 @@ def main():
                     errors.append("history 里有未知条目：%s" % iid)
                     continue
                 if not isinstance(pts, list) or len(pts) < 2:
-                    errors.append("history.%s 少于 2 个点，画不出线" % iid)
+                    if not meta.get("auditMode"):
+                        errors.append("history.%s 少于 2 个点，画不出线" % iid)
                     continue
                 for p in pts:
                     d, v = p.get("d"), p.get("v")

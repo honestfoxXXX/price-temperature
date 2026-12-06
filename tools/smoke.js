@@ -71,17 +71,18 @@ const checks = [
   ['信源已渲染', count(src, /<li>/g) === D.sources.length, `${count(src, /<li>/g)} / ${D.sources.length}`],
   ['标题已注入', (store['asof'] || {}).textContent === D.meta.asOf, `asOf=${(store['asof'] || {}).textContent}`],
   ['无未替换占位符', !html.includes('__PRICE_DATA__'), ''],
+  ['卡片统计期不写死', !list.includes('10/12—10/18 · 批发周均价'), ''],
   ['无 undefined/null 泄漏', !/<b[^>]*>(undefined|null)</.test(list) && !/>(undefined|null)</.test(act), ''],
 ];
 
 if (D.meta.auditMode) {
   const checked = D.categories.flatMap(c=>c.items).filter(x=>x.verified);
   checks.push(['已核实条目数与数据一致', checked.length===D.meta.verifiedCount, `${checked.length}`]);
-  checks.push(['本期结论可见', (store.lede.textContent||'').includes('油价'), '']);
+  checks.push(['本期结论可见', (store.lede.textContent||'').includes('泰国米'), '']);
   checks.push(['未核实卡片隐藏旧价', count(list,/暂不展示旧报价/g)===total-checked.length, '']);
   const spot=D.categories.flatMap(c=>c.items).find(x=>x.id==='gold-spot');
   const jewel=D.categories.flatMap(c=>c.items).find(x=>x.id==='gold-jewelry');
-  checks.push(['金价已更新到11/27', spot && spot.price===775.47, spot?String(spot.price):'missing']);
+  checks.push(['金价已更新到12/04', spot && spot.price===798.57 && spot.asOf==='2026-12-04', spot?`${spot.price}/${spot.asOf}`:'missing']);
   const click=store.list.listeners.click[0];
   click({target:{closest(){return {getAttribute(){return 'down'}}}}});
   checks.push(['待核验弹层不显示历史报价', store['m-price'].innerHTML.includes('待核验')&&!store['m-price'].innerHTML.includes('899'), '']);
